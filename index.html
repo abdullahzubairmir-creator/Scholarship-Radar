@@ -6,18 +6,21 @@
     <title>Scholarship Radar - Find Your Next Opportunity</title>
     <meta name="description" content="Discover top scholarship opportunities for international students. Get notified and apply today.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Navbar -->
+
+    <!-- ============================================ -->
+    <!--  DESKTOP NAVBAR (hidden on mobile)          -->
+    <!-- ============================================ -->
     <header class="navbar">
         <div class="logo">
-            <img src="logo.png" alt="Icon" style="height: 30px; margin-right: 5px; display: none;"> <!-- Placeholder for actual icon -->
+            <img src="logo.png" alt="Icon" style="height: 30px; margin-right: 5px; display: none;">
             <span style="color: var(--primary);">SCHOLARSHIP</span><span style="color: var(--secondary);">RADAR</span>
         </div>
-        
+
         <nav class="nav-links">
             <a href="#" class="active">Home</a>
             <a href="#">Categories</a>
@@ -26,18 +29,16 @@
 
         <div class="nav-actions">
             <div class="social-icons">
-                <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="#" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
-                <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
-                <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="#" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://whatsapp.com/channel/0029Vb78Yt73QxRsLyrATn35" target="_blank" rel="noopener noreferrer" title="WhatsApp Channel" class="social-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://t.me/scholarship_radar" target="_blank" rel="noopener noreferrer" title="Telegram" class="social-telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://www.instagram.com/scholar.radar?igsh=Z3Y5bWk3dzdvMXAw&utm_source=qr" target="_blank" rel="noopener noreferrer" title="Instagram" class="social-instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/1ECLhZEHsD/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" title="Facebook" class="social-facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.linkedin.com/company/scholarship-radar" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="social-linkedin"><i class="fa-brands fa-linkedin"></i></a>
             </div>
 
             <div class="notifications" id="notification-bell">
                 <i class="fa-solid fa-bell"></i>
                 <span class="badge" id="notification-count">3</span>
-                <!-- Notification Dropdown -->
                 <div class="notification-dropdown" id="notification-dropdown">
                     <h4>Notifications</h4>
                     <ul id="notification-list">
@@ -52,7 +53,7 @@
                 <button class="btn-login" onclick="openModal('login-modal')">Login</button>
                 <button class="btn-signup" onclick="openModal('signup-modal')">Sign Up</button>
             </div>
-            
+
             <div class="user-profile" id="user-profile" style="display: none;">
                 <span id="user-greeting">Hello, User</span>
                 <button class="btn-logout" onclick="logout()">Logout</button>
@@ -60,12 +61,119 @@
         </div>
     </header>
 
-    <!-- Main Layout Grid -->
+    <!-- ============================================ -->
+    <!--  MOBILE TOP BAR                             -->
+    <!-- ============================================ -->
+    <header class="mobile-topbar">
+        <div class="mobile-logo">
+            <span style="color: var(--primary);">SCHOLARSHIP</span><span style="color: var(--secondary);">RADAR</span>
+        </div>
+        <div class="mobile-topbar-right">
+            <div class="notifications" id="mobile-notification-bell">
+                <i class="fa-solid fa-bell"></i>
+                <span class="badge" id="mobile-notification-count">3</span>
+            </div>
+            <button class="hamburger" id="hamburger-btn" aria-label="Open Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-in Menu -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+    <nav class="mobile-menu" id="mobile-menu">
+        <button class="mobile-menu-close" id="mobile-menu-close">&times;</button>
+        <div class="mobile-menu-user" id="mobile-menu-user">
+            <div class="mobile-menu-avatar"><i class="fa-solid fa-user-circle"></i></div>
+            <div id="mobile-auth-buttons">
+                <button class="btn-signup" onclick="openModal('signup-modal'); closeMobileMenu()">Sign Up</button>
+                <button class="btn-login" onclick="openModal('login-modal'); closeMobileMenu()">Login</button>
+            </div>
+            <div id="mobile-user-profile" style="display:none;">
+                <span id="mobile-user-greeting">Hello, User</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="#"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#"><i class="fa-solid fa-layer-group"></i> Categories</a>
+            <a href="#"><i class="fa-solid fa-circle-info"></i> About</a>
+        </div>
+        <div class="mobile-menu-socials">
+            <p>Follow Us</p>
+            <div class="mobile-social-grid">
+                <a href="https://whatsapp.com/channel/0029Vb78Yt73QxRsLyrATn35" target="_blank" rel="noopener noreferrer" class="msocial-btn whatsapp-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="https://t.me/scholarship_radar" target="_blank" rel="noopener noreferrer" class="msocial-btn telegram-btn"><i class="fa-brands fa-telegram"></i> Telegram</a>
+                <a href="https://www.instagram.com/scholar.radar?igsh=Z3Y5bWk3dzdvMXAw&utm_source=qr" target="_blank" rel="noopener noreferrer" class="msocial-btn instagram-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                <a href="https://www.facebook.com/share/1ECLhZEHsD/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="msocial-btn facebook-btn"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                <a href="https://www.linkedin.com/company/scholarship-radar" target="_blank" rel="noopener noreferrer" class="msocial-btn linkedin-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!--  MOBILE HERO (shown only on mobile)         -->
+    <!-- ============================================ -->
+    <section class="mobile-hero">
+        <div class="mobile-hero-bg-orbs">
+            <div class="orb orb1"></div>
+            <div class="orb orb2"></div>
+            <div class="orb orb3"></div>
+        </div>
+        <div class="mobile-hero-content">
+            <div class="mobile-hero-badge">
+                <i class="fa-solid fa-satellite-dish"></i> Live Scholarships
+            </div>
+            <h1 class="mobile-hero-title">
+                Your Dream<br>Scholarship<br><span class="gradient-text">Awaits You</span>
+            </h1>
+            <p class="mobile-hero-subtitle">Thousands of opportunities for international students — tracked in real time.</p>
+
+            <div class="mobile-search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="mobile-search-input" placeholder="Country, major, keyword...">
+            </div>
+
+            <div class="mobile-stats-row">
+                <div class="mobile-stat">
+                    <strong>500+</strong>
+                    <span>Scholarships</span>
+                </div>
+                <div class="mobile-stat-divider"></div>
+                <div class="mobile-stat">
+                    <strong>80+</strong>
+                    <span>Countries</span>
+                </div>
+                <div class="mobile-stat-divider"></div>
+                <div class="mobile-stat">
+                    <strong>Free</strong>
+                    <span>Always</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Strip -->
+        <div class="mobile-community-strip">
+            <p>Join Our Community</p>
+            <div class="mobile-community-btns">
+                <a href="https://whatsapp.com/channel/0029Vb78Yt73QxRsLyrATn35" target="_blank" rel="noopener noreferrer" class="comm-btn wa-comm"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://t.me/scholarship_radar" target="_blank" rel="noopener noreferrer" class="comm-btn tg-comm"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://www.instagram.com/scholar.radar?igsh=Z3Y5bWk3dzdvMXAw&utm_source=qr" target="_blank" rel="noopener noreferrer" class="comm-btn ig-comm"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/1ECLhZEHsD/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="comm-btn fb-comm"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.linkedin.com/company/scholarship-radar" target="_blank" rel="noopener noreferrer" class="comm-btn li-comm"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!--  MAIN LAYOUT (desktop + mobile feed)        -->
+    <!-- ============================================ -->
     <div class="layout-container">
-        
+
         <!-- Main Content Area -->
         <main class="main-content">
-            <section class="hero-section">
+            <!-- Desktop Hero (hidden on mobile via CSS) -->
+            <section class="hero-section desktop-only">
                 <h1>Find the Best Scholarships for International Students</h1>
                 <p>Track, save, and get notified about opportunities globally. Your future starts here.</p>
                 <div class="search-bar">
@@ -82,9 +190,9 @@
         <!-- Right Advertisement Sidebar -->
         <aside class="right-sidebar">
             <div class="sidebar-header">
-                <h3>Sponsored & Partners</h3>
+                <h3>Sponsored &amp; Partners</h3>
             </div>
-            
+
             <!-- Ad Slot 1: Banner -->
             <div class="ad-slot banner-ad">
                 <div class="ad-label">Advertisement</div>
@@ -115,6 +223,34 @@
         </aside>
 
     </div>
+
+    <!-- ============================================ -->
+    <!--  MOBILE BOTTOM NAV BAR                      -->
+    <!-- ============================================ -->
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="mob-nav-item active" id="mobnav-home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="mob-nav-item" id="mobnav-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Search</span>
+        </a>
+        <a href="#" class="mob-nav-item mob-nav-center" id="mobnav-notify" onclick="document.getElementById('mobile-notification-bell').click(); return false;">
+            <div class="mob-nav-bubble">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <span>Alerts</span>
+        </a>
+        <a href="#" class="mob-nav-item" id="mobnav-categories">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Categories</span>
+        </a>
+        <a href="#" class="mob-nav-item" id="mobnav-profile" onclick="openModal('login-modal'); return false;">
+            <i class="fa-solid fa-user"></i>
+            <span>Account</span>
+        </a>
+    </nav>
 
     <!-- Modals -->
     <!-- Login Modal -->

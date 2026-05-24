@@ -1,4 +1,4 @@
-// Mock Data
+// ======================== MOCK DATA ========================
 const scholarships = [
     {
         title: "Global Excellence Scholarship",
@@ -34,19 +34,19 @@ const scholarships = [
         title: "Swiss Government Excellence",
         country: "Switzerland",
         deadline: "Dec 5, 2026",
-        description: "Aimed at young researchers from abroad who have completed a master’s degree or PhD."
+        description: "Aimed at young researchers from abroad who have completed a master's degree or PhD."
     }
 ];
 
-// Initialize Scholarships
+// ======================== LOAD SCHOLARSHIPS ========================
 function loadScholarships() {
     const feed = document.getElementById('scholarships-feed');
-    feed.innerHTML = ''; // Clear existing
-    
+    feed.innerHTML = '';
+
     scholarships.forEach(scholarship => {
         const card = document.createElement('div');
         card.className = 'scholarship-card glass-panel';
-        
+
         card.innerHTML = `
             <div class="tag">${scholarship.country}</div>
             <h3>${scholarship.title}</h3>
@@ -62,29 +62,54 @@ function loadScholarships() {
     });
 }
 
-// Notifications Toggle
+// ======================== DESKTOP NOTIFICATIONS ========================
 document.getElementById('notification-bell').addEventListener('click', function(e) {
-    // Prevent triggering document click
     e.stopPropagation();
     const dropdown = document.getElementById('notification-dropdown');
     dropdown.classList.toggle('show');
-    
-    // Clear badge
-    const badge = document.getElementById('notification-count');
     if (dropdown.classList.contains('show')) {
-        badge.style.display = 'none';
+        document.getElementById('notification-count').style.display = 'none';
     }
 });
 
-// Close dropdown when clicking outside
 document.addEventListener('click', function() {
     const dropdown = document.getElementById('notification-dropdown');
-    if (dropdown.classList.contains('show')) {
+    if (dropdown && dropdown.classList.contains('show')) {
         dropdown.classList.remove('show');
     }
 });
 
-// Modal Logic
+// ======================== MOBILE HAMBURGER MENU ========================
+const hamburgerBtn  = document.getElementById('hamburger-btn');
+const mobileMenu    = document.getElementById('mobile-menu');
+const menuOverlay   = document.getElementById('mobile-menu-overlay');
+const menuCloseBtn  = document.getElementById('mobile-menu-close');
+
+function openMobileMenu() {
+    mobileMenu.classList.add('open');
+    menuOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    menuOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+if (hamburgerBtn)  hamburgerBtn.addEventListener('click', openMobileMenu);
+if (menuCloseBtn)  menuCloseBtn.addEventListener('click', closeMobileMenu);
+if (menuOverlay)   menuOverlay.addEventListener('click', closeMobileMenu);
+
+// Mobile bottom nav active state
+document.querySelectorAll('.mob-nav-item').forEach(item => {
+    item.addEventListener('click', function() {
+        document.querySelectorAll('.mob-nav-item').forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+// ======================== MODAL LOGIC ========================
 function openModal(modalId) {
     document.getElementById(modalId).classList.add('show');
 }
@@ -98,35 +123,38 @@ function switchModal(closeId, openId) {
     openModal(openId);
 }
 
-// Authentication Logic (Mock)
+// Close modals on backdrop click
+document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', function(e) {
+        if (e.target === this) closeModal(this.id);
+    });
+});
+
+// ======================== AUTH LOGIC (MOCK) ========================
 let currentUser = null;
 
 document.getElementById('signup-form').addEventListener('submit', function(e) {
     e.preventDefault();
-    const name = document.getElementById('signup-name').value;
+    const name  = document.getElementById('signup-name').value;
     const email = document.getElementById('signup-email').value;
     const referralInput = document.getElementById('referral-code-input').value;
-    
-    // Generate a mock referral code
-    const refCode = name.substring(0,3).toUpperCase() + Math.floor(Math.random() * 10000);
-    
+
+    const refCode = name.substring(0, 3).toUpperCase() + Math.floor(Math.random() * 10000);
+
     currentUser = {
         name: name,
         email: email,
         referralCode: refCode,
-        referralsCount: referralInput ? 1 : 0 // Just mock logic
+        referralsCount: referralInput ? 1 : 0
     };
-    
+
     loginUser(currentUser);
     closeModal('signup-modal');
-    
-    // Show welcome notification
     addNotification(`Welcome ${name}! Check out your referral program.`);
 });
 
 document.getElementById('login-form').addEventListener('submit', function(e) {
     e.preventDefault();
-    // Mock login
     currentUser = {
         name: "Demo User",
         email: "demo@example.com",
@@ -138,33 +166,61 @@ document.getElementById('login-form').addEventListener('submit', function(e) {
 });
 
 function loginUser(user) {
+    // Desktop
     document.getElementById('auth-section').style.display = 'none';
     document.getElementById('user-profile').style.display = 'flex';
     document.getElementById('user-greeting').innerHTML = `Hello, <a href="#" onclick="openModal('referral-modal')">${user.name}</a>`;
-    
-    // Update Referral Modal
+
+    // Mobile menu
+    const mobileAuthBtns    = document.getElementById('mobile-auth-buttons');
+    const mobileUserProfile = document.getElementById('mobile-user-profile');
+    const mobileGreeting    = document.getElementById('mobile-user-greeting');
+    if (mobileAuthBtns)    mobileAuthBtns.style.display    = 'none';
+    if (mobileUserProfile) mobileUserProfile.style.display = 'flex';
+    if (mobileGreeting)    mobileGreeting.textContent      = `Hello, ${user.name}`;
+
+    // Referral
     document.getElementById('user-referral-code').value = user.referralCode;
     document.getElementById('referral-stats').innerHTML = `You have referred <strong>${user.referralsCount}</strong> friends.`;
 }
 
 function logout() {
     currentUser = null;
+    // Desktop
     document.getElementById('auth-section').style.display = 'flex';
     document.getElementById('user-profile').style.display = 'none';
+
+    // Mobile menu
+    const mobileAuthBtns    = document.getElementById('mobile-auth-buttons');
+    const mobileUserProfile = document.getElementById('mobile-user-profile');
+    if (mobileAuthBtns)    mobileAuthBtns.style.display    = 'flex';
+    if (mobileUserProfile) mobileUserProfile.style.display = 'none';
+
+    closeMobileMenu();
 }
 
+// ======================== NOTIFICATIONS ========================
 function addNotification(message) {
-    const list = document.getElementById('notification-list');
-    const li = document.createElement('li');
+    const list  = document.getElementById('notification-list');
+    const li    = document.createElement('li');
     li.textContent = message;
     list.prepend(li);
-    
+
+    // Desktop badge
     const badge = document.getElementById('notification-count');
-    badge.style.display = 'inline-block';
-    // Increment badge count loosely
-    badge.textContent = parseInt(badge.textContent || 0) + 1;
+    if (badge) {
+        badge.style.display = 'inline-block';
+        badge.textContent   = parseInt(badge.textContent || 0) + 1;
+    }
+    // Mobile badge
+    const mobileBadge = document.getElementById('mobile-notification-count');
+    if (mobileBadge) {
+        mobileBadge.style.display = 'inline-block';
+        mobileBadge.textContent   = parseInt(mobileBadge.textContent || 0) + 1;
+    }
 }
 
+// ======================== REFERRAL ========================
 function copyReferralCode() {
     const codeInput = document.getElementById('user-referral-code');
     codeInput.select();
@@ -172,7 +228,7 @@ function copyReferralCode() {
     alert("Referral code copied: " + codeInput.value);
 }
 
-// Initialize on load
+// ======================== INIT ========================
 window.onload = function() {
     loadScholarships();
 };
